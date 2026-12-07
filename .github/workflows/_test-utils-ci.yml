@@ -39,6 +39,7 @@ jobs:
           PKG_URL: https://pkg.pr.new/nuxt/test-utils/@nuxt/test-utils@${{ inputs.hash }}
         run: |
           yq -i '.blockExoticSubdeps = false' pnpm-workspace.yaml
+          yq -i '.strictPeerDependencies = false' pnpm-workspace.yaml
           if yq -e '.catalog["@nuxt/test-utils"]' pnpm-workspace.yaml > /dev/null 2>&1; then
             yq -i '.catalog["@nuxt/test-utils"] = strenv(PKG_URL)' pnpm-workspace.yaml
             pnpm i --no-frozen-lockfile

@@ -1,0 +1,24 @@
+{
+  "name": "nuxt-test-utils-issue-1912",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "nuxt": "4.7.1",
+    "vue": "3.6.0-rc.19"
+  },
+  "devDependencies": {
+    "@nuxt/test-utils": "https://pkg.pr.new/nuxt/test-utils/@nuxt/test-utils@1913",
+    "@vitejs/plugin-vue": "6.1.1",
+    "@vue/server-renderer": "3.6.0-rc.19",
+    "@vue/test-utils": "https://pkg.pr.new/@vue/test-utils@bdda8a2",
+    "happy-dom": "21.0.4",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "vue": "3.6.0-rc.19",
+    "@vue/server-renderer": "3.6.0-rc.19"
+  }
+}

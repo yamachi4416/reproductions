@@ -1,0 +1,8 @@
+blockExoticSubdeps: false
+
+allowBuilds:
+  esbuild: true
+
+overrides:
+  vue: 3.6.0-rc.19
+  '@vue/server-renderer': 3.6.0-rc.19

@@ -6,12 +6,16 @@ on:
       folder:
         required: true
         type: string
+      hash:
+        required: false
+        type: string
+        default: ''
 
 permissions: {}
 
 jobs:
   run:
-    name: Run ${{ inputs.folder }}
+    name: Run ${{ inputs.folder }}${{ inputs.hash && format(' ({0})', inputs.hash) || '' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -19,5 +23,7 @@ jobs:
         with:
           sparse-checkout: ${{ inputs.folder }}
       - working-directory: ${{ inputs.folder }}
-        run: docker build --tag reproduction:latest .
+        env:
+          HASH: ${{ inputs.hash }}
+        run: docker build --build-arg HASH="$HASH" --tag reproduction:latest .
       - run: docker run --rm --pull never reproduction:latest
